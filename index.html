@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///C:/Users/used/Downloads/arqam_3.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستخرج الأرقام</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: #0a0f1e;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  padding: 24px 16px 60px;
+  color: #e0eaff;
+}
+h1 {
+  font-size: 1.9rem; font-weight: 900; text-align: center;
+  background: linear-gradient(135deg,#00b4ff,#0055ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.subtitle { text-align:center; color:#4a5a78; font-size:0.85rem; margin-bottom:22px; }
+.tip {
+  background: rgba(0,180,255,0.07);
+  border: 1px solid rgba(0,180,255,0.2);
+  border-radius: 12px; padding: 12px 16px;
+  margin-bottom: 16px; font-size: 0.82rem; color: #4a7aaa; line-height: 1.9;
+}
+.tip strong { color: #00b4ff; }
+.two-col { display: flex; gap: 12px; margin-bottom: 12px; }
+.col-wrap { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.col-label { font-size: 0.82rem; font-weight: 700; color: #00b4ff; }
+textarea {
+  width: 100%; min-height: 160px;
+  background: #0d1424;
+  border: 1px solid rgba(0,180,255,0.2);
+  border-radius: 12px; color: #c0d0f0;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem; padding: 12px;
+  resize: vertical; outline: none;
+  line-height: 2; direction: rtl;
+}
+textarea:focus { border-color: rgba(0,180,255,0.5); }
+.btn-row { display:flex; gap:10px; margin-top:4px; }
+.btn-extract {
+  flex:1; padding:13px; border-radius:12px; border:none;
+  background: linear-gradient(135deg,#0044cc,#00b4ff);
+  color:#fff; font-family:'Cairo',sans-serif;
+  font-weight:700; font-size:1rem; cursor:pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-extract:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,100,255,0.35); }
+.btn-clear {
+  padding:13px 18px; border-radius:12px;
+  border:1px solid rgba(255,60,90,0.3);
+  background:rgba(255,60,90,0.08); color:#ff5070;
+  font-family:'Cairo',sans-serif; font-weight:700;
+  cursor:pointer; font-size:1rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 8px; margin-bottom: 16px; margin-top: 24px;
+}
+.tab {
+  flex: 1; padding: 10px 8px; border-radius: 10px;
+  border: 1px solid rgba(0,180,255,0.15);
+  background: #0d1424; color: #4a6a9a;
+  font-family: 'Cairo', sans-serif; font-weight: 700;
+  font-size: 0.82rem; cursor: pointer;
+  transition: all .2s; text-align: center;
+}
+.tab:hover { border-color: rgba(0,180,255,0.4); color: #00b4ff; }
+.tab.active {
+  background: linear-gradient(135deg,#0044cc,#00b4ff);
+  color: #fff; border-color: transparent;
+}
+.tab .count {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 1px 7px;
+  font-size: 0.75rem; margin-right: 4px;
+}
+.tab.active .count { background: rgba(255,255,255,0.25); }
+
+.results-title { color:#00b4ff; font-weight:700; margin-bottom:12px; font-size:0.95rem; }
+.card {
+  border-radius: 12px; padding: 12px 16px;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 10px;
+  margin-bottom: 10px;
+  animation: fadeUp .3s ease both;
+  transition: background .3s, border .3s;
+  border: 1px solid rgba(0,180,255,0.12);
+  background: #0d1424;
+}
+.card.called {
+  background: rgba(0,200,80,0.06);
+  border-color: rgba(0,200,80,0.3);
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.card-name { font-weight:700; color:#c0d0f0; font-size:0.9rem; transition: color .3s; }
+.card.called .card-name { color: #00dd77; }
+.card-phone { color:#5070a0; font-family:monospace; font-size:0.88rem; direction:ltr; margin-top:3px; }
+.flag { font-size: 0.75rem; margin-right: 4px; }
+.btn-call {
+  display: inline-flex; align-items:center; gap:6px;
+  padding: 9px 18px; border-radius:10px;
+  text-decoration:none;
+  background: linear-gradient(135deg,#009940,#00dd77);
+  color:#000; font-weight:700;
+  font-family:'Cairo',sans-serif;
+  font-size:0.85rem; white-space:nowrap;
+  flex-shrink:0; transition: transform .2s, box-shadow .2s;
+  border: none; cursor: pointer;
+}
+.btn-call:hover { transform:scale(1.07); box-shadow:0 4px 20px rgba(0,200,80,0.4); }
+.badge-called {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: 10px;
+  background: rgba(0,200,80,0.12);
+  border: 1px solid rgba(0,200,80,0.3);
+  color: #00dd77; font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+  cursor: pointer; transition: background .2s;
+}
+.badge-called:hover { background: rgba(255,60,90,0.1); border-color: rgba(255,60,90,0.3); color: #ff5070; }
+.err { text-align:center; margin-top:16px; color:#ff5070; font-size:0.88rem; }
+.empty { text-align:center; padding: 32px 0; color:#2a3a58; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<h1>📞 مستخرج الأرقام</h1>
+<p class="subtitle">اكتب الأسماء في العمود الأيمن والأرقام في الأيسر — كل سطر يقابل سطر</p>
+
+<div class="tip">
+  <strong>طريقة الاستخدام:</strong><br>
+  الصق الأسماء في الخانة اليمين والأرقام في الخانة اليسار<br>
+  السطر الأول من الأسماء = السطر الأول من الأرقام وهكذا
+</div>
+
+<div class="two-col">
+  <div class="col-wrap">
+    <span class="col-label">👤 الأسماء</span>
+    <textarea id="names" placeholder="أحمد محمد
+سارة علي
+خالد عبدالله"></textarea>
+  </div>
+  <div class="col-wrap">
+    <span class="col-label">📱 الأرقام</span>
+    <textarea id="phones" placeholder="0501234567
+0512345678
+0551112233" style="direction:ltr;text-align:left;"></textarea>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn-extract" onclick="extract()">✅ استخرج وطابق</button>
+  <button class="btn-clear" onclick="clearAll()">🗑️</button>
+</div>
+
+<div id="resultsArea" style="display:none;">
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" id="tab-all" onclick="switchTab(&#39;all&#39;)">
+      الكل <span class="count" id="count-all">0</span>
+    </div>
+    <div class="tab" id="tab-egy" onclick="switchTab(&#39;egy&#39;)">
+      🇪🇬 مصري <span class="count" id="count-egy">0</span>
+    </div>
+    <div class="tab" id="tab-intl" onclick="switchTab(&#39;intl&#39;)">
+      🌍 دولي <span class="count" id="count-intl">0</span>
+    </div>
+  </div>
+  <div id="results"></div>
+</div>
+
+<script>
+var allContacts = [];
+var calledSet = {};
+var currentTab = 'all';
+
+function isEgyptian(phone) {
+  var clean = phone.replace(/[\s\-]/g, '');
+  return clean.startsWith('+20') || clean.startsWith('20') || clean.startsWith('01') || clean.startsWith('1') && clean.length === 10;
+}
+
+function cleanTextarea(ta) {
+  ta.addEventListener('input', function() {
+    var pos = ta.selectionStart;
+    var val = ta.value;
+    var lines = val.split('\n');
+    var cleaned = lines.filter(function(l, idx) {
+      if (idx === lines.length - 1) return true;
+      return l.trim() !== '';
+    });
+    var newVal = cleaned.join('\n');
+    if (newVal !== val) {
+      ta.value = newVal;
+      ta.selectionStart = ta.selectionEnd = Math.min(pos, newVal.length);
+    }
+  });
+  ta.addEventListener('paste', function() {
+    setTimeout(function() {
+      var lines = ta.value.split('\n').filter(function(l){ return l.trim() !== ''; });
+      ta.value = lines.join('\n');
+    }, 10);
+  });
+}
+
+cleanTextarea(document.getElementById('names'));
+cleanTextarea(document.getElementById('phones'));
+
+function extract() {
+  calledSet = {};
+  var names  = document.getElementById('names').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  var phones = document.getElementById('phones').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+
+  if (names.length === 0 && phones.length === 0) {
+    document.getElementById('resultsArea').style.display = 'none';
+    alert('اكتب الأسماء والأرقام أولاً');
+    return;
+  }
+
+  var count = Math.max(names.length, phones.length);
+  allContacts = [];
+  for (var i = 0; i < count; i++) {
+    allContacts.push({
+      idx: i,
+      name: names[i] || '—',
+      phone: phones[i] || '—'
+    });
+  }
+
+  var egyCount  = allContacts.filter(function(c){ return isEgyptian(c.phone); }).length;
+  var intlCount = allContacts.filter(function(c){ return !isEgyptian(c.phone); }).length;
+
+  document.getElementById('count-all').textContent  = allContacts.length;
+  document.getElementById('count-egy').textContent  = egyCount;
+  document.getElementById('count-intl').textContent = intlCount;
+
+  document.getElementById('resultsArea').style.display = 'block';
+  switchTab('all');
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  ['all','egy','intl'].forEach(function(t) {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  });
+  renderCards();
+}
+
+function renderCards() {
+  var filtered = allContacts.filter(function(c) {
+    if (currentTab === 'egy')  return isEgyptian(c.phone);
+    if (currentTab === 'intl') return !isEgyptian(c.phone);
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    document.getElementById('results').innerHTML = '<p class="empty">لا توجد أرقام في هذه الفئة</p>';
+    return;
+  }
+
+  var html = '';
+  filtered.forEach(function(c, pos) {
+    var cleanPhone = c.phone.replace(/[^\d\+\*\#]/g, '');
+    var isCalled = !!calledSet[c.idx];
+    var egy = isEgyptian(c.phone);
+
+    html += '<div class="card' + (isCalled ? ' called' : '') + '" id="card-' + c.idx + '">' +
+      '<div>' +
+        '<div class="card-name">' + escHtml(c.name) + '</div>' +
+        '<div class="card-phone">' +
+          '<span class="flag">' + (egy ? '🇪🇬' : '🌍') + '</span>' +
+          escHtml(c.phone) +
+        '</div>' +
+      '</div>';
+
+    if (cleanPhone.length > 4) {
+      if (isCalled) {
+        html += '<button class="badge-called" onclick="toggleCalled(' + c.idx + ')">✅ تم الاتصال</button>';
+      } else {
+        html += '<a class="btn-call" href="tel:' + escHtml(cleanPhone) + '" onclick="markCalled(' + c.idx + ')">📞 اتصال</a>';
+      }
+    } else {
+      html += '<span style="color:#2a3a58;font-size:0.8rem;">لا يوجد رقم</span>';
+    }
+
+    html += '</div>';
+  });
+
+  document.getElementById('results').innerHTML = html;
+}
+
+function markCalled(idx) {
+  setTimeout(function() {
+    calledSet[idx] = true;
+    renderCards();
+  }, 300);
+}
+
+function toggleCalled(idx) {
+  calledSet[idx] = false;
+  renderCards();
+}
+
+function clearAll() {
+  document.getElementById('names').value = '';
+  document.getElementById('phones').value = '';
+  document.getElementById('resultsArea').style.display = 'none';
+  document.getElementById('results').innerHTML = '';
+  allContacts = [];
+  calledSet = {};
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+</script>
+
+
+</body></html>
